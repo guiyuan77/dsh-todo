@@ -105,9 +105,10 @@
 
 ## HTTP 接口（维护者）
 
+- 路由注册时显式声明 `auth: 'required'`（`WebRoute.auth`）：先由 DSH WebServer 做已认证、存活 Peer 的准入，未认证请求在进入 handler 前就被拒绝（无登录态直连实测 401）；DSH 0.3.0-rc.3 没有可调用的 `requestRejection`，因此不依赖旧 API。
 - `GET|HEAD /workspace-board/api/board?session=<id>&cwd=<绝对路径>`：始终返回同一份 `scope: "global"` 的清单，无会话/无工作区也返回 200（`workspace: null`）；`session` / `cwd` 只用于回传当前查看工作区。
 - `POST /workspace-board/api/board`：JSON body 为 `action`（同上表）加 `text` / `id` / `done`（`update_entry` 用 `id` + `text`），可选 `session`、`cwd` 用于确定新条目来源。成功返回 `{ ok, scope, workspace, board, stats, action, message }`，失败返回 `{ ok: false, error }` 及对应状态码。
-- 需要同源请求（`Origin` 与 `Host` 一致、`Sec-Fetch-Site` 不为 `cross-site`）且 `content-type: application/json`；仅支持 GET/HEAD/POST，其它方法 405。
+- handler 内再做纵深防御：需要同源请求（`Origin` 与 `Host` 一致、`Sec-Fetch-Site` 不为 `cross-site`）且 `content-type: application/json`；仅支持 GET/HEAD/POST，其它方法 405。
 - `workspace` 可由 `cwd` 绝对路径或会话的 cwd 解析；解析不到时为 `null`，不影响读写。
 - `GET|HEAD /workspace-board/api/window`：返回 `{ "ok": true, "window": { "x": 0, "y": 0, "w": 360, "h": 420 } | null, "updatedAt": "ISO 时间" | null }`。文件不存在或没有有效几何时为 `window: null`；首次保存前不会生成该文件。
 - `POST /workspace-board/api/window`：JSON body 为 `{ "window": { "x": 12, "y": 34, "w": 360, "h": 420 } }`。四个字段必须都是有限数字，否则 400 `{ ok: false, error: "window must have finite numeric x, y, w and h" }`；合法值四舍五入，并按宿主范围钳制（`x/y: 0–100000`，`w: 240–2000`，`h: 240–4000`）。成功返回与 GET 相同结构；写入经串行队列 + 临时文件原子改名。与 board 一样要求同源请求；非 JSON 415，其它方法 405，未知路径 404。

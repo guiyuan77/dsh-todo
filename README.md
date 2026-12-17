@@ -75,7 +75,7 @@ Windows 默认 `$DSH_HOME` 是 `%USERPROFILE%\.dsh`。两个版本的 schema 相
 - **卸载/禁用不删数据**；需要彻底清除或迁走时，请先备份，再手动删除 `$DSH_HOME/data/dsh-todo/`。
 - **上限**：200 条待办 + 200 条记事，单条文本 2000 字符，请求体 64 KiB。所有写入串行落盘，临时文件 + 原子改名；坏 JSON 会改名 `.broken-<时间戳>` 留证。
 - **共享范围仅本机这份 DSH 数据**：没有登录、云同步或多人协作；所有工作区共用一个清单是设计选择，不要放不相关项目的敏感信息。
-- **网络面**：只挂载同源的 `/workspace-board/api/board` 与 `/workspace-board/api/window`（GET/HEAD/POST；POST 需要同源且 JSON），不向外部发请求。
+- **网络面**：只挂载 `/workspace-board/api/board` 与 `/workspace-board/api/window`（GET/HEAD/POST；POST 需要同源且 JSON），不向外部发请求。路由注册时显式声明 `auth: 'required'`，由 DSH WebServer 做已认证 Peer 准入，未认证请求在进入处理函数前就被拒绝（实测 401）；处理函数内还会再验同源（Origin/Host 与 Fetch Metadata）。
 - 窗口位置同时在本机 `localStorage` 的 `dsh.workspace-board.window.v1` 里缓存一份（离线/即刻恢复），宿主记录优先按 `updatedAt` 更新；窗口大小在宿主端限制为 240–2000 × 240–4000，界面常规范围为 320–720 × 340–2000。
 
 更细的交互、存储格式、HTTP 字段和迁移规则见 [docs/DETAIL.md](docs/DETAIL.md)。
@@ -89,6 +89,7 @@ cordis.patch.yml       bundle 的单条目 insert（不是手工 profile 补丁�
 locale/{zh,en}.json    插件管理里的标题与描述
 docs/DETAIL.md         行为、数据格式与接口（维护者）
 icon.svg               插件图标
+assets/icon-1024.png   插件市场用 1024×1024 位图图标（由 icon.svg 渲染）
 ```
 
 无构建步骤、无 `node_modules`、无外部依赖，只使用 Node 内置模块与 DSH 的 React/slots 扩展点。改动后可先 `node --check index.js` 与 `node --check lib/client.js`。

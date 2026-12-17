@@ -818,6 +818,11 @@ export async function apply(ctx) {
     ctx.webServer.register({
       kind: 'prefix',
       path: ROUTE_PREFIX,
+      // Explicit authentication requirement: DSH WebServer admits the route through
+      // its authenticated, live peer check before our handler is reached. The default
+      // is already 'required'; spelling it out pins this security boundary in place.
+      // The handler also does its own same-origin check as defense in depth.
+      auth: 'required',
       handler: createHandler(ctx),
     }),
   )
