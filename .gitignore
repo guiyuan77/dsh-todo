@@ -1,0 +1,15 @@
+# 安装产物
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+*.tgz
+
+# 本机调试产物
+*.log
+.dsh-web.out
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

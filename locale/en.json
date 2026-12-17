@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Shared todo & notes window",
+    "description": "A standalone, hot-pluggable shared todo and notes window. One list for every workspace and for sessions without one, with each entry's origin workspace shown; the workspace_board tool reads and updates it. The window remembers its dragged and resized placement, refreshes every 3 seconds, ticks off todos, and previews or edits entry text in place.",
+    "detail": "docs/DETAIL.md"
+  }
+}

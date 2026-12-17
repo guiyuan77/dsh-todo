@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width="24" height="24">
+  <defs>
+    <linearGradient id="wb-a" x1="4" y1="2.6" x2="20" y2="21.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7D8BFF"/>
+      <stop offset="1" stop-color="#9A5BFF"/>
+    </linearGradient>
+    <linearGradient id="wb-b" x1="3" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7D8BFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#9A5BFF" stop-opacity=".06"/>
+    </linearGradient>
+  </defs>
+  <rect x="3.4" y="4.1" width="17.2" height="18.3" rx="4.2" fill="url(#wb-b)"/>
+  <rect x="3.4" y="4.1" width="17.2" height="18.3" rx="4.2" stroke="url(#wb-a)" stroke-width="1.6"/>
+  <path d="M8.6 4.1V3.2c0-.7.6-1.3 1.3-1.3h4.2c.7 0 1.3.6 1.3 1.3v.9" stroke="url(#wb-a)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="m7.9 12.1 2.1 2.1 4.6-4.8" stroke="url(#wb-a)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.9 18.1h8.2" stroke="url(#wb-a)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M18.9 2.2l.85 2.05 2.05.85-2.05.85-.85 2.05-.85-2.05L15.9 5.1l2.05-.85Z" fill="url(#wb-a)"/>
+</svg>

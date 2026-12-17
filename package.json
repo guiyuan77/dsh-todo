@@ -1,0 +1,58 @@
+{
+  "name": "@guiyuan77/dsh-todo",
+  "version": "0.1.0",
+  "description": "Global shared todo and notes window for DeepSeek Harness: one board across every workspace and session, full-text preview, in-place editing, draggable/resizable remembered placement, live refresh, and a workspace_board agent tool.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "todo",
+    "notes",
+    "notepad"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "manifestVersion": 1
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guiyuan77/dsh-todo.git"
+  },
+  "homepage": "https://github.com/guiyuan77/dsh-todo#readme",
+  "bugs": {
+    "url": "https://github.com/guiyuan77/dsh-todo/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

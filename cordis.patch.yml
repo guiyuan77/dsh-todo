@@ -1,0 +1,10 @@
+# 共享待办记事窗 (dsh-todo) — one bundle, both halves.
+#
+# Host: one global board shared by every workspace and session, the
+# /workspace-board/api route, and the workspace_board agent tool.
+# Client: footer trigger, floating window and invisible session bridge.
+# User data lives under <DSH_HOME>/data/dsh-todo/, never in this package.
+- insert:
+    - id: dsh-todo
+      name: "@guiyuan77/dsh-todo"
+      config: {}
